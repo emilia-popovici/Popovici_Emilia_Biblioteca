@@ -77,3 +77,10 @@ GET {{host}}/api/v2/ask?q=Ce%20carti%20de%20Liviu%20Rebreanu%20aveti%20in%20bibl
 
 ### exp 4: masurare timp de raspuns pentru pitch
 POST {{host}}/api/v2/books/3/pitch
+
+###
+GET {{host}}/api/v2/readers/5/recommendations
+###
+GET {{host}}/api/v2/readers/5/recommendations?top=3
+###
+GET {{host}}/api/v2/readers/999/recommendations

@@ -7,6 +7,7 @@ using Microsoft.Extensions.AI;
 using OllamaSharp;
 using Microsoft.Extensions.ML;
 using Biblioteca.Models;
+using Biblioteca.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<LibraryContext>(options =>
@@ -26,6 +27,12 @@ builder.Services
               filePath: "MLModels/BookRecommender.zip",
               watchForChanges: true);
 
+builder.Services.AddScoped<RecommenderTrainer>();
+
+builder.Services.AddPredictionEnginePool<BookText, GenrePrediction>()
+    .FromFile(modelName: "GenreClassifier",
+              filePath: "MLModels/GenreClassifier.zip", watchForChanges: true);
+              
 var app = builder.Build();
 app.MapLibraryApi();
 
@@ -90,5 +97,80 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+app.MapGet("/api/v2/readers/{id:int}/recommendations",
+    async (int id, int? top, LibraryContext db,
+           PredictionEnginePool<BookRating, BookRatingPrediction> pool) =>
+{
+    var n = Math.Clamp(top ?? 5, 1, 20);
+
+    var rated = await db.Rating.Where(r => r.ReaderId == id)
+                               .Select(r => r.BookID).ToListAsync();
+    var candidates = await db.Book.AsNoTracking()
+        .Where(b => !rated.Contains(b.ID))
+        .Select(b => new { b.ID, b.Title }).ToListAsync();
+
+    var recs = candidates
+        .Select(b => new RecommendationDto(b.ID, b.Title,
+            pool.Predict("BookRecommender",
+                new BookRating { UserId = id, BookId = b.ID }).Score, false))
+        .Where(r => !float.IsNaN(r.Score))
+        .OrderByDescending(r => r.Score)
+        .Take(n).ToList();
+
+    //R1
+    //if (recs.Count == 0)
+    //{
+        //recs = await db.Book.AsNoTracking()
+            //.Select(b => new
+            //{
+                //b.ID,
+                //b.Title,
+                //Count = db.Rating.Count(r => r.BookID == b.ID),
+                //Avg = db.Rating.Where(r => r.BookID == b.ID).Average(r => (double?)r.Stars) ?? 0
+            //})
+            //.OrderByDescending(x => x.Count)
+            //.Take(n)
+            //.Select(x => new RecommendationDto(x.ID, x.Title, (float)x.Avg, true))
+            //.ToListAsync();
+    //}
+
+    //R2
+    //if (recs.Count == 0)
+    //{
+        //recs = await db.Book.AsNoTracking()
+            //.Where(b => db.Rating.Any(r => r.BookID == b.ID))
+            //.Select(b => new
+            //{
+                //b.ID,
+                //b.Title,
+                //Avg = db.Rating.Where(r => r.BookID == b.ID).Average(r => r.Stars)
+            //})
+            //.OrderByDescending(x => x.Avg)
+            //.Take(n)
+            //.Select(x => new RecommendationDto(x.ID, x.Title, (float)x.Avg, true))
+            //.ToListAsync();
+    //}
+
+    //R3
+    if (recs.Count == 0)
+    {
+        const int minRatings = 10;
+        recs = await db.Book.AsNoTracking()
+            .Where(b => db.Rating.Count(r => r.BookID == b.ID) >= minRatings)
+            .Select(b => new
+            {
+                b.ID,
+                b.Title,
+                Avg = db.Rating.Where(r => r.BookID == b.ID).Average(r => r.Stars)
+            })
+            .OrderByDescending(x => x.Avg)
+            .Take(n)
+            .Select(x => new RecommendationDto(x.ID, x.Title, (float)x.Avg, true))
+            .ToListAsync();
+    }
+
+    return TypedResults.Ok(recs);
+})
+.WithTags("Recomandări");
 
 app.Run();

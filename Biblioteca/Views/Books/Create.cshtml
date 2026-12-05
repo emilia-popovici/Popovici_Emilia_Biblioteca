@@ -31,14 +31,16 @@
                 <label asp-for="Description" class="control-label"></label>
                 <input asp-for="Description" class="form-control" />
                 <span asp-validation-for="Description" class="text-danger"></span>
+                <button type="button" id="suggest" class="btn btn-outline-secondary btn-sm mt-1">Sugerează genul</button>
+                <span id="suggestion" class="ms-2 text-muted"></span>
             </div>
             <div class="form-group">
                 <label asp-for="AuthorID" class="control-label"></label>
-                <select asp-for="AuthorID" class ="form-control" asp-items="ViewBag.AuthorID"></select>
+                <select asp-for="AuthorID" class="form-control" asp-items="ViewBag.AuthorID"></select>
             </div>
             <div class="form-group">
                 <label asp-for="GenreID" class="control-label"></label>
-                <select asp-for="GenreID" class ="form-control" asp-items="ViewBag.GenreID"></select>
+                <select asp-for="GenreID" class="form-control" asp-items="ViewBag.GenreID"></select>
             </div>
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
@@ -53,4 +55,18 @@
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        document.getElementById("suggest").addEventListener("click", async () => {
+            const description = document.getElementById("Description").value;
+            const r = await fetch("@Url.Action("SuggestGenre")", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ description })
+            });
+            if (!r.ok) { document.getElementById("suggestion").textContent = "Scrieți o descriere."; return; }
+            const d = await r.json();
+            document.getElementById("suggestion").textContent =
+                d.genre + " (" + Math.round(d.confidence * 100) + "% încredere)";
+        });
+    </script>
 }

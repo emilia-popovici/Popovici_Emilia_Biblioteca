@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Biblioteca.ML.Training", "B
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Biblioteca.ML.Genre", "Biblioteca.ML.Genre\Biblioteca.ML.Genre.csproj", "{AD18CC20-F219-4F4D-9E27-88021573969B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Biblioteca.Client", "Biblioteca.Client\Biblioteca.Client.csproj", "{34D412FE-B923-42A4-A1E2-1800A5EADCD8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,18 @@ Global
 		{AD18CC20-F219-4F4D-9E27-88021573969B}.Release|x64.Build.0 = Release|Any CPU
 		{AD18CC20-F219-4F4D-9E27-88021573969B}.Release|x86.ActiveCfg = Release|Any CPU
 		{AD18CC20-F219-4F4D-9E27-88021573969B}.Release|x86.Build.0 = Release|Any CPU
+		{34D412FE-B923-42A4-A1E2-1800A5EADCD8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{34D412FE-B923-42A4-A1E2-1800A5EADCD8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{34D412FE-B923-42A4-A1E2-1800A5EADCD8}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{34D412FE-B923-42A4-A1E2-1800A5EADCD8}.Debug|x64.Build.0 = Debug|Any CPU
+		{34D412FE-B923-42A4-A1E2-1800A5EADCD8}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{34D412FE-B923-42A4-A1E2-1800A5EADCD8}.Debug|x86.Build.0 = Debug|Any CPU
+		{34D412FE-B923-42A4-A1E2-1800A5EADCD8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{34D412FE-B923-42A4-A1E2-1800A5EADCD8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{34D412FE-B923-42A4-A1E2-1800A5EADCD8}.Release|x64.ActiveCfg = Release|Any CPU
+		{34D412FE-B923-42A4-A1E2-1800A5EADCD8}.Release|x64.Build.0 = Release|Any CPU
+		{34D412FE-B923-42A4-A1E2-1800A5EADCD8}.Release|x86.ActiveCfg = Release|Any CPU
+		{34D412FE-B923-42A4-A1E2-1800A5EADCD8}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,0 +1,217 @@
+@{
+    ViewData["Title"] = "Asistent Regulament (RAG)";
+}
+
+<style>
+    :root {
+        --color-valid: #AABAAE;
+        --color-valid-soft: #eef3ef;
+        --color-valid-dark: #495d4e;
+        --color-refusal: #933B5B;
+        --color-refusal-soft: #f7eef1;
+        --color-bg: #FFFDF9;
+        --color-accent-pink: #F9D1D9;
+    }
+
+    .ask-container {
+        max-width: 760px;
+        margin: 2rem auto;
+        background: var(--color-bg);
+        border: 1px solid #ece7df;
+        border-radius: 18px;
+        padding: 2rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .ask-header h2 {
+        font-weight: 700;
+        color: #2b2b2b;
+        margin-bottom: 0.35rem;
+    }
+
+    .ask-header p {
+        color: #6c6c6c;
+        font-size: 0.95rem;
+    }
+
+    .btn-ask {
+        background-color: #933B5B;
+        border-color: #933B5B;
+        color: #fff;
+        border-radius: 12px;
+        padding: 0.6rem 1.4rem;
+        font-weight: 600;
+        transition: opacity 0.2s ease;
+    }
+
+    .btn-ask:hover {
+        background-color: #7d304c;
+        color: #fff;
+    }
+
+    .chip-btn {
+        background: #fff;
+        border: 1px solid #e2dcd3;
+        border-radius: 999px;
+        padding: 0.3rem 0.85rem;
+        font-size: 0.84rem;
+        color: #444;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+        background: var(--color-accent-pink);
+        border-color: #e6b8c1;
+    }
+
+    .result-card {
+        margin-top: 1.5rem;
+        border-radius: 14px;
+        padding: 1.4rem;
+        border: 2px solid transparent;
+        display: none;
+    }
+
+    .result-card.is-valid {
+        background: var(--color-valid-soft);
+        border-color: var(--color-valid);
+    }
+
+    .result-card.is-refusal {
+        background: var(--color-refusal-soft);
+        border-color: var(--color-refusal);
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+
+    .is-valid .status-badge {
+        background: var(--color-valid);
+        color: #1f2b22;
+    }
+
+    .is-refusal .status-badge {
+        background: var(--color-refusal);
+        color: #ffffff;
+    }
+
+    .score-bar-wrap {
+        background: rgba(0, 0, 0, 0.08);
+        border-radius: 999px;
+        height: 10px;
+        overflow: hidden;
+        margin: 0.8rem 0 0.4rem 0;
+    }
+
+    .score-bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 0.35s ease;
+    }
+
+    .is-valid .score-bar-fill {
+        background: var(--color-valid-dark);
+    }
+
+    .is-refusal .score-bar-fill {
+        background: var(--color-refusal);
+    }
+
+    .section-tag {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #555;
+        margin-top: 0.9rem;
+    }
+
+    .answer-text {
+        margin-top: 0.5rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #222;
+    }
+</style>
+
+<div class="ask-container">
+    <div class="ask-header">
+        <h2>Întreabă Regulamentul Bibliotecii</h2>
+        <p>Căutare semantică (RAG) cu filtrare pe prag de similaritate (<code>0.70</code>).</p>
+    </div>
+
+    <form id="askForm" class="mt-3">
+        <div class="mb-3">
+            <label for="questionInput" class="form-label fw-semibold">Întrebarea ta</label>
+            <div class="input-group">
+                <input type="text" id="questionInput" class="form-control form-control-lg"
+                       style="border-radius: 12px 0 0 12px;"
+                       placeholder="Ex: Pentru câte zile pot împrumuta o carte?" required />
+                <button type="submit" class="btn btn-ask" style="border-radius: 0 12px 12px 0;">Caută răspuns</button>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-2">
+            <span class="text-muted small align-self-center">Teste rapide:</span>
+            <button type="button" class="chip-btn" onclick="setQuestion('Pentru câte zile împrumut o carte?')">Durată împrumut</button>
+            <button type="button" class="chip-btn" onclick="setQuestion('Câte cărți pot lua acasă ca student la master?')">Limită cărți master</button>
+            <button type="button" class="chip-btn" onclick="setQuestion('Se pot face fotocopii în bibliotecă?')">Fotocopii (refuz corect)</button>
+            <button type="button" class="chip-btn" onclick="setQuestion('Există parcare pentru biciclete lângă bibliotecă?')">Parcare biciclete (False Positive)</button>
+        </div>
+    </form>
+
+    <div id="resultCard" class="result-card">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span id="statusBadge" class="status-badge"></span>
+            <span id="scoreLabel" class="small fw-semibold"></span>
+        </div>
+
+        <div class="score-bar-wrap">
+            <div id="scoreBarFill" class="score-bar-fill" style="width: 0%;"></div>
+        </div>
+
+        <div id="sectionTag" class="section-tag"></div>
+        <div id="answerText" class="answer-text"></div>
+    </div>
+</div>
+
+<script>
+    function setQuestion(q) {
+        document.getElementById('questionInput').value = q;
+        document.getElementById('askForm').dispatchEvent(new Event('submit'));
+    }
+
+    document.getElementById('askForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const q = document.getElementById('questionInput').value.trim();
+        if (!q) return;
+
+        const res = await fetch(`/api/ask?q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+
+        const card = document.getElementById('resultCard');
+        const badge = document.getElementById('statusBadge');
+        const scoreLabel = document.getElementById('scoreLabel');
+        const barFill = document.getElementById('scoreBarFill');
+        const sectionTag = document.getElementById('sectionTag');
+        const answerText = document.getElementById('answerText');
+
+        card.classList.remove('is-valid', 'is-refusal');
+        card.classList.add(data.answered ? 'is-valid' : 'is-refusal');
+        card.style.display = 'block';
+
+        badge.textContent = data.answered ? 'Răspuns găsit în regulament' : 'Fără răspuns în regulament (Refuz)';
+        scoreLabel.textContent = `Scor: ${data.score.toFixed(3)} · Prag: ${data.threshold.toFixed(2)}`;
+        barFill.style.width = `${Math.min(Math.round(data.score * 100), 100)}%`;
+
+        sectionTag.textContent = data.section
+            ? (data.answered ? `Secțiune potrivită: ${data.section}` : `Cel mai apropiat fragment (sub prag): ${data.section}`)
+            : '';
+        answerText.textContent = data.answer;
+    });
+</script>

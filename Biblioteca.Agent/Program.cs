@@ -1,8 +1,3 @@
-// Biblioteca.Agent (actualizat pentru Î8 și proiect)
-// 1 = inspector (fara model de limbaj): ce vede clientul MCP
-// 2 = agentul: Ollama + tool-urile MCP ale Bibliotecii
-// 3 = căutare în documente (search_documents), fără model: fragmentele și scorurile
-// 4 = NOU: evaluare pe eval.json (recall@1/3/5); scrie automat results/<configuratie>.json
 using System.Text.Json;
 using Microsoft.Extensions.AI;
 using ModelContextProtocol.Client;
@@ -10,7 +5,6 @@ using ModelContextProtocol.Protocol;
 using OpenAI;
 using System.ClientModel;
 
-// Portul https al aplicatiei Biblioteca (launchSettings.json)
 const string McpEndpoint = "http://localhost:5049/mcp";
 const string OllamaEndpoint = "http://localhost:11434/v1";
 const string Model = "llama3.2";
@@ -22,16 +16,16 @@ var transport = new HttpClientTransport(new HttpClientTransportOptions
 await using McpClient mcp = await McpClient.CreateAsync(transport);
 IList<McpClientTool> tools = await mcp.ListToolsAsync();
 
-Console.Write("1 Inspector; 2 Agent; 3 Căutare în documente; 4 Evaluare > ");
+Console.Write("1 Inspector; 2 Agent; 3 Căutare documente; 4 Evaluare; 5 Evaluare prag > ");
 switch (Console.ReadLine())
 {
     case "1": await Inspector(); break;
     case "3": await CautareDocumente(); break;
     case "4": await Evaluare(); break;
+    case "5": await EvaluarePrag(); break;
     default: await Agent(); break;
 }
 
-// I8 
 async Task CautareDocumente()
 {
     while (true)
@@ -66,14 +60,9 @@ async Task CautareDocumente()
     }
 }
 
-// campul unui obiect JSON, indiferent de litere mari/mici (Score sau score)
 static JsonElement Camp(JsonElement e, string name) =>
     e.EnumerateObject().First(p => string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase)).Value;
 
-// Î8 · instrumentul comun de evaluare (folosit în proiect)
-// eval.json (lângă Program.cs, Copy to Output Directory = Copy if newer):
-// [ { "question": "...", "source": "regulament", "expected": "6. Întârzieri și penalități" }, ... ]
-// expected = începutul titlului fragmentului așteptat, ca în rezultatele search_documents.
 async Task Evaluare()
 {
     Console.Write("Numele configurației (de ex. C1-sectiuni): ");
@@ -122,10 +111,104 @@ async Task Evaluare()
     Directory.CreateDirectory("results");
     var path = Path.Combine("results", $"{config}.json");
     File.WriteAllText(path, JsonSerializer.Serialize(summary, new JsonSerializerOptions { WriteIndented = true }));
-    Console.WriteLine($"Rezultatele au fost scrise în {Path.GetFullPath(path)}. Copiați fișierul în repository și comiteți-l.");
+    Console.WriteLine($"Rezultatele au fost scrise în {Path.GetFullPath(path)}.");
 }
 
-// hash-ul commit-ului curent (sau "necunoscut", dacă git nu este disponibil)
+// evaluarea pragului de scor pe toate cele 40 de intrebari din eval_regulament.json
+async Task EvaluarePrag()
+{
+    var items = JsonSerializer.Deserialize<List<EvalItem>>(
+        File.ReadAllText("eval_regulament.json"),
+        new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? [];
+
+    var rawResults = new List<(EvalItem Item, string TopTitle, double TopScore, bool HasAnswer)>();
+
+    Console.WriteLine($"\nSe interogheaza {items.Count} intrebari din eval_regulament.json...\n");
+    foreach (var it in items)
+    {
+        CallToolResult r = await mcp.CallToolAsync("search_documents",
+            new Dictionary<string, object?> { ["query"] = it.Question, ["source"] = it.Source ?? "regulament", ["top"] = 1 });
+
+        double topScore = 0;
+        string topTitle = "";
+        foreach (var block in r.Content.OfType<TextContentBlock>())
+        {
+            using var doc = JsonDocument.Parse(block.Text);
+            foreach (var hit in doc.RootElement.EnumerateArray())
+            {
+                topScore = Camp(hit, "score").GetDouble();
+                topTitle = Camp(hit, "title").GetString() ?? "";
+                break;
+            }
+        }
+
+        bool hasAnswer = !string.Equals(it.Expected.Trim(), "(fără răspuns)", StringComparison.OrdinalIgnoreCase);
+        rawResults.Add((it, topTitle, Math.Round(topScore, 3), hasAnswer));
+        Console.WriteLine($"[{topScore:F3}] {(hasAnswer ? "CU RASPUNS  " : "FARA RASPUNS")} | {it.Question}");
+    }
+
+    var configs = new (string Name, double Threshold)[]
+    {
+        ("C1-prag-0.70", 0.70),
+        ("C2-prag-0.65", 0.65),
+        ("C3-prag-0.75", 0.75)
+    };
+
+    Directory.CreateDirectory("results");
+    Console.WriteLine("\nREZULTATE COMPARATIVE (40 intrebari: 30 cu raspuns, 10 fara raspuns) ===");
+    foreach (var (name, threshold) in configs)
+    {
+        int tp = 0, fp = 0, fn = 0, tn = 0;
+        var rows = new List<object>();
+
+        foreach (var (it, topTitle, topScore, hasAnswer) in rawResults)
+        {
+            bool predictedAnswered = topScore >= threshold;
+            bool correctSection = hasAnswer && topTitle.StartsWith(it.Expected, StringComparison.OrdinalIgnoreCase);
+
+            if (predictedAnswered && hasAnswer) tp++;
+            else if (predictedAnswered && !hasAnswer) fp++;
+            else if (!predictedAnswered && hasAnswer) fn++;
+            else tn++;
+
+            rows.Add(new
+            {
+                question = it.Question,
+                expected = it.Expected,
+                hasAnswer,
+                topTitle,
+                topScore,
+                predictedAnswered,
+                correctSection
+            });
+        }
+
+        double precision = (tp + fp) == 0 ? 0 : Math.Round(tp / (double)(tp + fp), 4);
+        double recall = (tp + fn) == 0 ? 0 : Math.Round(tp / (double)(tp + fn), 4);
+        double f1 = (precision + recall) == 0 ? 0 : Math.Round(2 * precision * recall / (precision + recall), 4);
+
+        Console.WriteLine($"{name,-14} | prag={threshold:F2} | TP={tp,2} FP={fp,2} FN={fn,2} TN={tn,2} | Precizie={precision:F4} | Recall={recall:F4} | F1={f1:F4}");
+
+        var summary = new
+        {
+            configuration = name,
+            threshold,
+            timestampUtc = DateTime.UtcNow.ToString("o"),
+            machine = Environment.MachineName,
+            commit = GitCommit(),
+            totalQuestions = rawResults.Count,
+            tp, fp, fn, tn,
+            precision,
+            recall,
+            f1,
+            rows
+        };
+
+        var path = Path.Combine("results", $"{name}.json");
+        File.WriteAllText(path, JsonSerializer.Serialize(summary, new JsonSerializerOptions { WriteIndented = true }));
+    }
+}
+
 static string GitCommit()
 {
     try
@@ -140,8 +223,6 @@ static string GitCommit()
     catch { return "necunoscut"; }
 }
 
-
-// M1
 async Task Inspector()
 {
     foreach (var t in tools)
@@ -161,7 +242,6 @@ async Task Inspector()
         Console.WriteLine(block.Text);
 }
 
-// M2
 async Task Agent()
 {
     IChatClient chat = new ChatClientBuilder(
@@ -169,7 +249,7 @@ async Task Agent()
                              new OpenAIClientOptions { Endpoint = new Uri(OllamaEndpoint) })
                 .GetChatClient(Model)
                 .AsIChatClient())
-        .UseFunctionInvocation()        // execută automat tool-urile cerute de model
+        .UseFunctionInvocation()
         .Build();
 
     List<ChatMessage> messages =
@@ -178,7 +258,6 @@ async Task Agent()
             "Ești asistentul Bibliotecii FSEGA. Răspunzi în limba română. " +
             "Pentru orice informație despre cărți, cititori sau recomandări folosește tool-urile. " +
             "Nu inventa titluri, prețuri sau autori: dacă tool-urile nu întorc informația, spune că nu o ai. " +
-            // I8: regulile vin din regulament, prin search_documents
             "Pentru reguli ale bibliotecii (împrumut, termene, penalități, program) folosește search_documents " +
             "și răspunde doar din fragmentele găsite, menționând secțiunea din regulament. " +
             "Dacă fragmentele nu conțin răspunsul, spune că regulamentul nu precizează.")
@@ -196,7 +275,6 @@ async Task Agent()
         ChatResponse response = await chat.GetResponseAsync(messages, options);
         messages.AddMessages(response);
 
-        // urma agentului: ce tool-uri a apelat si cu ce argumente
         foreach (var call in response.Messages.SelectMany(m => m.Contents).OfType<FunctionCallContent>())
         {
             var args = string.Join(", ", (call.Arguments ?? new Dictionary<string, object?>())
@@ -207,6 +285,5 @@ async Task Agent()
     }
 }
 
-// tipurile folosite de opțiunea 4 (declarațiile de tip stau după instrucțiunile de nivel superior)
 record EvalItem(string Question, string? Source, string Expected);
 record EvalRow(string Question, string Expected, int Place, double FirstScore);

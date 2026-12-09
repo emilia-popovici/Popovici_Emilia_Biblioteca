@@ -15,8 +15,17 @@ public record NewBookDto(
 
 public record PriceDto([Range(1.0, 10000.0)] decimal Price);
 
+public record AskResponseDto(
+    string Question,
+    bool Answered,
+    double Score,
+    double Threshold,
+    string? Section,
+    string Answer);
+
 public static class LibraryApi
 {
+    public const double WinningThreshold = 0.70;
     public static void MapLibraryApi(this WebApplication app)
     {
         var books = app.MapGroup("/api/v2/books").WithTags("Books · Minimal API");
@@ -79,5 +88,38 @@ public static class LibraryApi
             await db.SaveChangesAsync();
             return Results.NoContent();
         });
+
+        // intrebarea 10: Endpoint /api/ask cu pragul castigator
+        app.MapGet("/api/ask", async (string? q, DocumentIndex index, CancellationToken ct) =>
+        {
+            if (string.IsNullOrWhiteSpace(q))
+                return Results.BadRequest(new { error = "Parametrul 'q' (intrebarea) este obligatoriu." });
+
+            var hits = await index.SearchAsync(q.Trim(), top: 1, source: "regulament", ct);
+            var best = hits.FirstOrDefault();
+            double score = best?.Score ?? 0.0;
+
+            if (best is null || score < WinningThreshold)
+            {
+                return Results.Ok(new AskResponseDto(
+                    Question: q.Trim(),
+                    Answered: false,
+                    Score: score,
+                    Threshold: WinningThreshold,
+                    Section: best?.Title,
+                    Answer: $"Regulamentul bibliotecii nu contine un raspuns clar la aceasta intrebare (scor {score:F3} < prag {WinningThreshold:F2})."
+                ));
+            }
+
+            return Results.Ok(new AskResponseDto(
+                Question: q.Trim(),
+                Answered: true,
+                Score: score,
+                Threshold: WinningThreshold,
+                Section: best.Title,
+                Answer: best.Text
+            ));
+        })
+        .WithTags("RAG | Intrebarea 10");
     }
 }

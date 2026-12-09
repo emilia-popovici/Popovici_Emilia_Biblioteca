@@ -1,0 +1,377 @@
+{
+  "configuration": "C3-prag-0.75",
+  "threshold": 0.75,
+  "timestampUtc": "2026-12-09T21:17:28.1668670Z",
+  "machine": "emilias-MacBook-Pro",
+  "commit": "2a3e123",
+  "totalQuestions": 40,
+  "tp": 13,
+  "fp": 1,
+  "fn": 17,
+  "tn": 9,
+  "precision": 0.9286,
+  "recall": 0.4333,
+  "f1": 0.5909,
+  "rows": [
+    {
+      "question": "Pot \u00EEmprumuta c\u0103r\u021Bi dac\u0103 am terminat facultatea anul trecut?",
+      "expected": "1. Cine poate \u00EEmprumuta",
+      "hasAnswer": true,
+      "topTitle": "1. Cine poate \u00EEmprumuta",
+      "topScore": 0.831,
+      "predictedAnswered": true,
+      "correctSection": true
+    },
+    {
+      "question": "Un prieten de la alt\u0103 universitate poate lua o carte acas\u0103?",
+      "expected": "1. Cine poate \u00EEmprumuta",
+      "hasAnswer": true,
+      "topTitle": "1. Cine poate \u00EEmprumuta",
+      "topScore": 0.696,
+      "predictedAnswered": false,
+      "correctSection": true
+    },
+    {
+      "question": "C\u00E2t cost\u0103 un permis nou dac\u0103 l-am pierdut pe cel vechi?",
+      "expected": "2. Permisul de bibliotec\u0103",
+      "hasAnswer": true,
+      "topTitle": "2. Permisul de bibliotec\u0103",
+      "topScore": 0.674,
+      "predictedAnswered": false,
+      "correctSection": true
+    },
+    {
+      "question": "Pot s\u0103-i dau colegului permisul meu ca s\u0103-mi ia o carte?",
+      "expected": "2. Permisul de bibliotec\u0103",
+      "hasAnswer": true,
+      "topTitle": "7. C\u0103r\u021Bi pierdute sau deteriorate",
+      "topScore": 0.732,
+      "predictedAnswered": false,
+      "correctSection": false
+    },
+    {
+      "question": "Ce document \u00EEmi trebuie ca s\u0103 primesc permisul?",
+      "expected": "2. Permisul de bibliotec\u0103",
+      "hasAnswer": true,
+      "topTitle": "2. Permisul de bibliotec\u0103",
+      "topScore": 0.733,
+      "predictedAnswered": false,
+      "correctSection": true
+    },
+    {
+      "question": "C\u00E2te c\u0103r\u021Bi pot avea \u00EEmprumutate deodat\u0103 ca student la master?",
+      "expected": "3. Num\u0103rul de c\u0103r\u021Bi \u00EEmprumutate",
+      "hasAnswer": true,
+      "topTitle": "3. Num\u0103rul de c\u0103r\u021Bi \u00EEmprumutate",
+      "topScore": 0.822,
+      "predictedAnswered": true,
+      "correctSection": true
+    },
+    {
+      "question": "Sunt \u00EEn anul 2 la licen\u021B\u0103. Pot lua patru c\u0103r\u021Bi odat\u0103?",
+      "expected": "3. Num\u0103rul de c\u0103r\u021Bi \u00EEmprumutate",
+      "hasAnswer": true,
+      "topTitle": "3. Num\u0103rul de c\u0103r\u021Bi \u00EEmprumutate",
+      "topScore": 0.749,
+      "predictedAnswered": false,
+      "correctSection": true
+    },
+    {
+      "question": "C\u00E2te c\u0103r\u021Bi poate \u00EEmprumuta un profesor?",
+      "expected": "3. Num\u0103rul de c\u0103r\u021Bi \u00EEmprumutate",
+      "hasAnswer": true,
+      "topTitle": "3. Num\u0103rul de c\u0103r\u021Bi \u00EEmprumutate",
+      "topScore": 0.732,
+      "predictedAnswered": false,
+      "correctSection": true
+    },
+    {
+      "question": "Pentru c\u00E2te zile \u00EEmprumut o carte?",
+      "expected": "4. Durata \u00EEmprumutului \u0219i prelungirea",
+      "hasAnswer": true,
+      "topTitle": "6. \u00CEnt\u00E2rzieri \u0219i penalit\u0103\u021Bi",
+      "topScore": 0.77,
+      "predictedAnswered": true,
+      "correctSection": false
+    },
+    {
+      "question": "Pot prelungi \u00EEmprumutul de dou\u0103 ori?",
+      "expected": "4. Durata \u00EEmprumutului \u0219i prelungirea",
+      "hasAnswer": true,
+      "topTitle": "4. Durata \u00EEmprumutului \u0219i prelungirea",
+      "topScore": 0.753,
+      "predictedAnswered": true,
+      "correctSection": true
+    },
+    {
+      "question": "C\u00E2t timp pot \u021Bine un manual cu bulin\u0103 ro\u0219ie?",
+      "expected": "4. Durata \u00EEmprumutului \u0219i prelungirea",
+      "hasAnswer": true,
+      "topTitle": "4. Durata \u00EEmprumutului \u0219i prelungirea",
+      "topScore": 0.659,
+      "predictedAnswered": false,
+      "correctSection": true
+    },
+    {
+      "question": "Pot cere o carte care e \u00EEmprumutat\u0103 de altcineva?",
+      "expected": "5. Rezerv\u0103ri",
+      "hasAnswer": true,
+      "topTitle": "3. Num\u0103rul de c\u0103r\u021Bi \u00EEmprumutate",
+      "topScore": 0.741,
+      "predictedAnswered": false,
+      "correctSection": false
+    },
+    {
+      "question": "C\u00E2t timp m\u0103 a\u0219teapt\u0103 cartea rezervat\u0103 la ghi\u0219eu?",
+      "expected": "5. Rezerv\u0103ri",
+      "hasAnswer": true,
+      "topTitle": "5. Rezerv\u0103ri",
+      "topScore": 0.713,
+      "predictedAnswered": false,
+      "correctSection": true
+    },
+    {
+      "question": "C\u00E2te rezerv\u0103ri pot avea \u00EEn acela\u0219i timp?",
+      "expected": "5. Rezerv\u0103ri",
+      "hasAnswer": true,
+      "topTitle": "5. Rezerv\u0103ri",
+      "topScore": 0.723,
+      "predictedAnswered": false,
+      "correctSection": true
+    },
+    {
+      "question": "C\u00E2t pl\u0103tesc dac\u0103 aduc cartea cu o s\u0103pt\u0103m\u00E2n\u0103 mai t\u00E2rziu?",
+      "expected": "6. \u00CEnt\u00E2rzieri \u0219i penalit\u0103\u021Bi",
+      "hasAnswer": true,
+      "topTitle": "7. C\u0103r\u021Bi pierdute sau deteriorate",
+      "topScore": 0.747,
+      "predictedAnswered": false,
+      "correctSection": false
+    },
+    {
+      "question": "Ce se \u00EEnt\u00E2mpl\u0103 dac\u0103 \u00EEnt\u00E2rzii dou\u0103 luni cu o carte?",
+      "expected": "6. \u00CEnt\u00E2rzieri \u0219i penalit\u0103\u021Bi",
+      "hasAnswer": true,
+      "topTitle": "6. \u00CEnt\u00E2rzieri \u0219i penalit\u0103\u021Bi",
+      "topScore": 0.764,
+      "predictedAnswered": true,
+      "correctSection": true
+    },
+    {
+      "question": "Pot rezerva o carte dac\u0103 am o penalitate nepl\u0103tit\u0103?",
+      "expected": "6. \u00CEnt\u00E2rzieri \u0219i penalit\u0103\u021Bi",
+      "hasAnswer": true,
+      "topTitle": "6. \u00CEnt\u00E2rzieri \u0219i penalit\u0103\u021Bi",
+      "topScore": 0.754,
+      "predictedAnswered": true,
+      "correctSection": true
+    },
+    {
+      "question": "Am v\u0103rsat cafea pe o carte. Ce trebuie s\u0103 fac?",
+      "expected": "7. C\u0103r\u021Bi pierdute sau deteriorate",
+      "hasAnswer": true,
+      "topTitle": "6. \u00CEnt\u00E2rzieri \u0219i penalit\u0103\u021Bi",
+      "topScore": 0.64,
+      "predictedAnswered": false,
+      "correctSection": false
+    },
+    {
+      "question": "Dac\u0103 subliniez cu creionul \u00EEntr-o carte, e o problem\u0103?",
+      "expected": "7. C\u0103r\u021Bi pierdute sau deteriorate",
+      "hasAnswer": true,
+      "topTitle": "7. C\u0103r\u021Bi pierdute sau deteriorate",
+      "topScore": 0.75,
+      "predictedAnswered": true,
+      "correctSection": true
+    },
+    {
+      "question": "Am voie cu laptopul \u00EEn sala de lectur\u0103?",
+      "expected": "8. Sala de lectur\u0103",
+      "hasAnswer": true,
+      "topTitle": "8. Sala de lectur\u0103",
+      "topScore": 0.801,
+      "predictedAnswered": true,
+      "correctSection": true
+    },
+    {
+      "question": "Pot s\u0103-mi beau apa \u00EEn sala de lectur\u0103?",
+      "expected": "8. Sala de lectur\u0103",
+      "hasAnswer": true,
+      "topTitle": "8. Sala de lectur\u0103",
+      "topScore": 0.77,
+      "predictedAnswered": true,
+      "correctSection": true
+    },
+    {
+      "question": "Pot \u00EEmprumuta acas\u0103 un dic\u021Bionar?",
+      "expected": "8. Sala de lectur\u0103",
+      "hasAnswer": true,
+      "topTitle": "1. Cine poate \u00EEmprumuta",
+      "topScore": 0.704,
+      "predictedAnswered": false,
+      "correctSection": false
+    },
+    {
+      "question": "Pot veni cu c\u00E2inele meu \u00EEn bibliotec\u0103?",
+      "expected": "8. Sala de lectur\u0103",
+      "hasAnswer": true,
+      "topTitle": "9. Programul bibliotecii",
+      "topScore": 0.739,
+      "predictedAnswered": false,
+      "correctSection": false
+    },
+    {
+      "question": "P\u00E2n\u0103 la ce or\u0103 e deschis\u0103 biblioteca \u00EEn sesiune?",
+      "expected": "9. Programul bibliotecii",
+      "hasAnswer": true,
+      "topTitle": "9. Programul bibliotecii",
+      "topScore": 0.756,
+      "predictedAnswered": true,
+      "correctSection": true
+    },
+    {
+      "question": "E deschis\u0103 biblioteca duminica?",
+      "expected": "9. Programul bibliotecii",
+      "hasAnswer": true,
+      "topTitle": "9. Programul bibliotecii",
+      "topScore": 0.713,
+      "predictedAnswered": false,
+      "correctSection": true
+    },
+    {
+      "question": "Care e programul \u00EEn vacan\u021Ba de var\u0103?",
+      "expected": "9. Programul bibliotecii",
+      "hasAnswer": true,
+      "topTitle": "9. Programul bibliotecii",
+      "topScore": 0.672,
+      "predictedAnswered": false,
+      "correctSection": true
+    },
+    {
+      "question": "C\u00E2te c\u0103r\u021Bi electronice pot \u00EEmprumuta simultan?",
+      "expected": "10. Acces online \u0219i c\u0103r\u021Bi electronice",
+      "hasAnswer": true,
+      "topTitle": "10. Acces online \u0219i c\u0103r\u021Bi electronice",
+      "topScore": 0.784,
+      "predictedAnswered": true,
+      "correctSection": true
+    },
+    {
+      "question": "Pot trimite colegilor PDF-ul unei c\u0103r\u021Bi electronice?",
+      "expected": "10. Acces online \u0219i c\u0103r\u021Bi electronice",
+      "hasAnswer": true,
+      "topTitle": "10. Acces online \u0219i c\u0103r\u021Bi electronice",
+      "topScore": 0.779,
+      "predictedAnswered": true,
+      "correctSection": true
+    },
+    {
+      "question": "C\u00E2t timp p\u0103streaz\u0103 biblioteca istoricul \u00EEmprumuturilor mele?",
+      "expected": "11. Date personale",
+      "hasAnswer": true,
+      "topTitle": "11. Date personale",
+      "topScore": 0.744,
+      "predictedAnswered": false,
+      "correctSection": true
+    },
+    {
+      "question": "Cum pot propune bibliotecii s\u0103 cumpere o carte?",
+      "expected": "12. Sugestii de achizi\u021Bie",
+      "hasAnswer": true,
+      "topTitle": "12. Sugestii de achizi\u021Bie",
+      "topScore": 0.788,
+      "predictedAnswered": true,
+      "correctSection": true
+    },
+    {
+      "question": "Care este parola re\u021Belei Wi-Fi din bibliotec\u0103?",
+      "expected": "(f\u0103r\u0103 r\u0103spuns)",
+      "hasAnswer": false,
+      "topTitle": "8. Sala de lectur\u0103",
+      "topScore": 0.733,
+      "predictedAnswered": false,
+      "correctSection": false
+    },
+    {
+      "question": "Exist\u0103 parcare pentru biciclete l\u00E2ng\u0103 bibliotec\u0103?",
+      "expected": "(f\u0103r\u0103 r\u0103spuns)",
+      "hasAnswer": false,
+      "topTitle": "9. Programul bibliotecii",
+      "topScore": 0.729,
+      "predictedAnswered": false,
+      "correctSection": false
+    },
+    {
+      "question": "C\u00E2t cost\u0103 o pagin\u0103 printat\u0103 la imprimanta bibliotecii?",
+      "expected": "(f\u0103r\u0103 r\u0103spuns)",
+      "hasAnswer": false,
+      "topTitle": "8. Sala de lectur\u0103",
+      "topScore": 0.716,
+      "predictedAnswered": false,
+      "correctSection": false
+    },
+    {
+      "question": "Pot organiza \u00EEn bibliotec\u0103 lansarea unei c\u0103r\u021Bi?",
+      "expected": "(f\u0103r\u0103 r\u0103spuns)",
+      "hasAnswer": false,
+      "topTitle": "12. Sugestii de achizi\u021Bie",
+      "topScore": 0.732,
+      "predictedAnswered": false,
+      "correctSection": false
+    },
+    {
+      "question": "Biblioteca are dulapuri pentru bagaje?",
+      "expected": "(f\u0103r\u0103 r\u0103spuns)",
+      "hasAnswer": false,
+      "topTitle": "9. Programul bibliotecii",
+      "topScore": 0.722,
+      "predictedAnswered": false,
+      "correctSection": false
+    },
+    {
+      "question": "Pot \u00EEmprumuta c\u0103r\u021Bi de la alte biblioteci prin voi (\u00EEmprumut interbibliotecar)?",
+      "expected": "(f\u0103r\u0103 r\u0103spuns)",
+      "hasAnswer": false,
+      "topTitle": "12. Sugestii de achizi\u021Bie",
+      "topScore": 0.768,
+      "predictedAnswered": true,
+      "correctSection": false
+    },
+    {
+      "question": "Copiii sub 14 ani pot primi permis?",
+      "expected": "(f\u0103r\u0103 r\u0103spuns)",
+      "hasAnswer": false,
+      "topTitle": "1. Cine poate \u00EEmprumuta",
+      "topScore": 0.645,
+      "predictedAnswered": false,
+      "correctSection": false
+    },
+    {
+      "question": "Unde g\u0103sesc obiectele uitate \u00EEn sala de lectur\u0103?",
+      "expected": "(f\u0103r\u0103 r\u0103spuns)",
+      "hasAnswer": false,
+      "topTitle": "8. Sala de lectur\u0103",
+      "topScore": 0.718,
+      "predictedAnswered": false,
+      "correctSection": false
+    },
+    {
+      "question": "Se pot face fotocopii \u00EEn bibliotec\u0103?",
+      "expected": "(f\u0103r\u0103 r\u0103spuns)",
+      "hasAnswer": false,
+      "topTitle": "12. Sugestii de achizi\u021Bie",
+      "topScore": 0.656,
+      "predictedAnswered": false,
+      "correctSection": false
+    },
+    {
+      "question": "Biblioteca organizeaz\u0103 cursuri de scriere academic\u0103?",
+      "expected": "(f\u0103r\u0103 r\u0103spuns)",
+      "hasAnswer": false,
+      "topTitle": "9. Programul bibliotecii",
+      "topScore": 0.683,
+      "predictedAnswered": false,
+      "correctSection": false
+    }
+  ]
+}

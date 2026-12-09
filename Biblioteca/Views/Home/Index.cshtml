@@ -1,8 +1,182 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Biblioteca";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap');
+
+    body {
+        background: #FCE4EA;
+    }
+
+    .home-wrap {
+        max-width: 780px;
+        margin: 2.5rem auto;
+        padding: 0 1rem;
+    }
+
+    .home-header {
+        background: #FFFDF9;
+        border: 2px solid #933B5B;
+        border-radius: 10px;
+        box-shadow: 6px 6px 0 #933B5B;
+        padding: 2rem 2rem 1.75rem;
+        margin-bottom: 2.25rem;
+    }
+
+    .home-header h1 {
+        font-family: 'DM Serif Display', serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 3rem;
+        line-height: 1;
+        color: #933B5B;
+        margin-bottom: 0.75rem;
+    }
+
+    .home-header p {
+        color: #5c4550;
+        font-size: 1rem;
+        max-width: 520px;
+        margin-bottom: 1.5rem;
+    }
+
+    .home-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-main,
+    .btn-sec {
+        padding: 0.6rem 1.2rem;
+        border: 2px solid #933B5B;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .btn-main {
+        background: #933B5B;
+        color: #fff;
+    }
+
+    .btn-main:hover {
+        background: #F9D1D9;
+        color: #933B5B;
+    }
+
+    .btn-sec {
+        background: #F9D1D9;
+        color: #933B5B;
+    }
+
+    .btn-sec:hover {
+        background: #933B5B;
+        color: #fff;
+    }
+
+    .nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+    }
+
+    .nav-row {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        background: #FFFDF9;
+        border: 2px solid #933B5B;
+        border-radius: 10px;
+        box-shadow: 4px 4px 0 #933B5B;
+        padding: 1rem 1.35rem;
+        text-decoration: none;
+        color: inherit;
+        transition: box-shadow 0.12s ease, transform 0.12s ease;
+    }
+
+    .nav-row:hover {
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0 #933B5B;
+        color: inherit;
+    }
+
+    .nav-num {
+        font-family: 'DM Serif Display', serif;
+        font-size: 2rem;
+        line-height: 1;
+        color: #933B5B;
+        min-width: 3rem;
+        text-align: center;
+        padding: 0.4rem 0;
+        border-radius: 8px;
+        background: #F9D1D9;
+    }
+
+    .nav-row:nth-child(2) .nav-num { background: #AABAAE; color: #2f4036; }
+    .nav-row:nth-child(3) .nav-num { background: #FCE4EA; }
+
+    .nav-text {
+        flex: 1;
+    }
+
+    .nav-row-title {
+        font-weight: 700;
+        color: #2b1d24;
+        font-size: 1.02rem;
+    }
+
+    .nav-row-sub {
+        color: #7a6670;
+        font-size: 0.87rem;
+    }
+
+    .nav-row-arrow {
+        color: #933B5B;
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+</style>
+
+<div class="home-wrap">
+    <div class="home-header">
+        <h1>Biblioteca</h1>
+        <p>Catalog de cărți, gestiune împrumuturi și căutare semantică în regulamentul bibliotecii.</p>
+        <div class="home-actions">
+            <a asp-controller="Home" asp-action="Ask" class="btn-main">Întreabă Regulamentul</a>
+            <a asp-controller="Books" asp-action="Index" class="btn-sec">Vezi Catalogul</a>
+        </div>
+    </div>
+
+    <div class="nav-list">
+        <a asp-controller="Home" asp-action="Ask" class="nav-row">
+            <div class="nav-num">01</div>
+            <div class="nav-text">
+                <div class="nav-row-title">Asistent Regulament (RAG)</div>
+                <div class="nav-row-sub">Întrebări în limbaj natural cu prag de similaritate 0.70</div>
+            </div>
+            <span class="nav-row-arrow">→</span>
+        </a>
+
+        <a asp-controller="Books" asp-action="Index" class="nav-row">
+            <div class="nav-num">02</div>
+            <div class="nav-text">
+                <div class="nav-row-title">Catalog cărți</div>
+                <div class="nav-row-sub">Titluri, autori, genuri și disponibilitate</div>
+            </div>
+            <span class="nav-row-arrow">→</span>
+        </a>
+
+        <a asp-controller="Recommendations" asp-action="Index" class="nav-row">
+            <div class="nav-num">03</div>
+            <div class="nav-text">
+                <div class="nav-row-title">Recomandări</div>
+                <div class="nav-row-sub">Sugestii bazate pe istoricul de citire</div>
+            </div>
+            <span class="nav-row-arrow">→</span>
+        </a>
+    </div>
 </div>

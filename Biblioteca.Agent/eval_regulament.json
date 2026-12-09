@@ -1,0 +1,202 @@
+[
+ {
+  "question": "Pot împrumuta cărți dacă am terminat facultatea anul trecut?",
+  "source": "regulament",
+  "expected": "1. Cine poate împrumuta"
+ },
+ {
+  "question": "Un prieten de la altă universitate poate lua o carte acasă?",
+  "source": "regulament",
+  "expected": "1. Cine poate împrumuta"
+ },
+ {
+  "question": "Cât costă un permis nou dacă l-am pierdut pe cel vechi?",
+  "source": "regulament",
+  "expected": "2. Permisul de bibliotecă"
+ },
+ {
+  "question": "Pot să-i dau colegului permisul meu ca să-mi ia o carte?",
+  "source": "regulament",
+  "expected": "2. Permisul de bibliotecă"
+ },
+ {
+  "question": "Ce document îmi trebuie ca să primesc permisul?",
+  "source": "regulament",
+  "expected": "2. Permisul de bibliotecă"
+ },
+ {
+  "question": "Câte cărți pot avea împrumutate deodată ca student la master?",
+  "source": "regulament",
+  "expected": "3. Numărul de cărți împrumutate"
+ },
+ {
+  "question": "Sunt în anul 2 la licență. Pot lua patru cărți odată?",
+  "source": "regulament",
+  "expected": "3. Numărul de cărți împrumutate"
+ },
+ {
+  "question": "Câte cărți poate împrumuta un profesor?",
+  "source": "regulament",
+  "expected": "3. Numărul de cărți împrumutate"
+ },
+ {
+  "question": "Pentru câte zile împrumut o carte?",
+  "source": "regulament",
+  "expected": "4. Durata împrumutului și prelungirea"
+ },
+ {
+  "question": "Pot prelungi împrumutul de două ori?",
+  "source": "regulament",
+  "expected": "4. Durata împrumutului și prelungirea"
+ },
+ {
+  "question": "Cât timp pot ține un manual cu bulină roșie?",
+  "source": "regulament",
+  "expected": "4. Durata împrumutului și prelungirea"
+ },
+ {
+  "question": "Pot cere o carte care e împrumutată de altcineva?",
+  "source": "regulament",
+  "expected": "5. Rezervări"
+ },
+ {
+  "question": "Cât timp mă așteaptă cartea rezervată la ghișeu?",
+  "source": "regulament",
+  "expected": "5. Rezervări"
+ },
+ {
+  "question": "Câte rezervări pot avea în același timp?",
+  "source": "regulament",
+  "expected": "5. Rezervări"
+ },
+ {
+  "question": "Cât plătesc dacă aduc cartea cu o săptămână mai târziu?",
+  "source": "regulament",
+  "expected": "6. Întârzieri și penalități"
+ },
+ {
+  "question": "Ce se întâmplă dacă întârzii două luni cu o carte?",
+  "source": "regulament",
+  "expected": "6. Întârzieri și penalități"
+ },
+ {
+  "question": "Pot rezerva o carte dacă am o penalitate neplătită?",
+  "source": "regulament",
+  "expected": "6. Întârzieri și penalități"
+ },
+ {
+  "question": "Am vărsat cafea pe o carte. Ce trebuie să fac?",
+  "source": "regulament",
+  "expected": "7. Cărți pierdute sau deteriorate"
+ },
+ {
+  "question": "Dacă subliniez cu creionul într-o carte, e o problemă?",
+  "source": "regulament",
+  "expected": "7. Cărți pierdute sau deteriorate"
+ },
+ {
+  "question": "Am voie cu laptopul în sala de lectură?",
+  "source": "regulament",
+  "expected": "8. Sala de lectură"
+ },
+ {
+  "question": "Pot să-mi beau apa în sala de lectură?",
+  "source": "regulament",
+  "expected": "8. Sala de lectură"
+ },
+ {
+  "question": "Pot împrumuta acasă un dicționar?",
+  "source": "regulament",
+  "expected": "8. Sala de lectură"
+ },
+ {
+  "question": "Pot veni cu câinele meu în bibliotecă?",
+  "source": "regulament",
+  "expected": "8. Sala de lectură"
+ },
+ {
+  "question": "Până la ce oră e deschisă biblioteca în sesiune?",
+  "source": "regulament",
+  "expected": "9. Programul bibliotecii"
+ },
+ {
+  "question": "E deschisă biblioteca duminica?",
+  "source": "regulament",
+  "expected": "9. Programul bibliotecii"
+ },
+ {
+  "question": "Care e programul în vacanța de vară?",
+  "source": "regulament",
+  "expected": "9. Programul bibliotecii"
+ },
+ {
+  "question": "Câte cărți electronice pot împrumuta simultan?",
+  "source": "regulament",
+  "expected": "10. Acces online și cărți electronice"
+ },
+ {
+  "question": "Pot trimite colegilor PDF-ul unei cărți electronice?",
+  "source": "regulament",
+  "expected": "10. Acces online și cărți electronice"
+ },
+ {
+  "question": "Cât timp păstrează biblioteca istoricul împrumuturilor mele?",
+  "source": "regulament",
+  "expected": "11. Date personale"
+ },
+ {
+  "question": "Cum pot propune bibliotecii să cumpere o carte?",
+  "source": "regulament",
+  "expected": "12. Sugestii de achiziție"
+ },
+ {
+  "question": "Care este parola rețelei Wi-Fi din bibliotecă?",
+  "source": "regulament",
+  "expected": "(fără răspuns)"
+ },
+ {
+  "question": "Există parcare pentru biciclete lângă bibliotecă?",
+  "source": "regulament",
+  "expected": "(fără răspuns)"
+ },
+ {
+  "question": "Cât costă o pagină printată la imprimanta bibliotecii?",
+  "source": "regulament",
+  "expected": "(fără răspuns)"
+ },
+ {
+  "question": "Pot organiza în bibliotecă lansarea unei cărți?",
+  "source": "regulament",
+  "expected": "(fără răspuns)"
+ },
+ {
+  "question": "Biblioteca are dulapuri pentru bagaje?",
+  "source": "regulament",
+  "expected": "(fără răspuns)"
+ },
+ {
+  "question": "Pot împrumuta cărți de la alte biblioteci prin voi (împrumut interbibliotecar)?",
+  "source": "regulament",
+  "expected": "(fără răspuns)"
+ },
+ {
+  "question": "Copiii sub 14 ani pot primi permis?",
+  "source": "regulament",
+  "expected": "(fără răspuns)"
+ },
+ {
+  "question": "Unde găsesc obiectele uitate în sala de lectură?",
+  "source": "regulament",
+  "expected": "(fără răspuns)"
+ },
+ {
+  "question": "Se pot face fotocopii în bibliotecă?",
+  "source": "regulament",
+  "expected": "(fără răspuns)"
+ },
+ {
+  "question": "Biblioteca organizează cursuri de scriere academică?",
+  "source": "regulament",
+  "expected": "(fără răspuns)"
+ }
+]

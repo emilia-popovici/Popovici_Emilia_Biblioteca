@@ -1,0 +1,33 @@
+// ===== Biblioteca (proiectul din I7, cu serverul MCP) =====
+// Pachete NuGet noi (ultima versiune stabilă):
+//   OllamaSharp                          (embeddings de la Ollama, ca IEmbeddingGenerator)
+//   CommunityToolkit.VectorData.InMemory (colecția vectorială în memorie; aduce Microsoft.Extensions.VectorData)
+// Copiați în proiect: Docs/regulament.md, Rag/DocumentChunk.cs, Rag/Chunker.cs, Rag/DocumentIndex.cs,
+//                     Mcp/DocumentTools.cs
+// La Docs/regulament.md: Properties → Copy to Output Directory = Copy if newer
+// (sau pastrați-l doar in proiect: codul de mai jos îl citește din ContentRootPath).
+
+
+// ===== Program.cs, sus =====
+using Microsoft.Extensions.AI;
+using OllamaSharp;
+
+
+// ===== Program.cs, înainte de builder.Build() (lângă AddMcpServer) =====
+// Modelul de embeddings (Misiunea 3 · Partea C: "nomic-embed-text")
+builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(
+    new OllamaApiClient(new Uri("http://localhost:11434"), "embeddinggemma"));
+builder.Services.AddSingleton<DocumentIndex>();
+
+
+// ===== Program.cs, după builder.Build() și ÎNAINTE de app.Run() =====
+// Construim indexul o singură dată, la pornire (câteva secunde).
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<LibraryContext>();
+    var index = app.Services.GetRequiredService<DocumentIndex>();
+    await index.BuildAsync(db, Path.Combine(app.Environment.ContentRootPath, "Docs", "regulament.md"));
+}
+
+// Restul rămâne ca în Î7: AddMcpServer().WithHttpTransport().WithToolsFromAssembly() găsește
+// automat și clasa DocumentTools, deci tool-ul search_documents apare fără altă înregistrare.

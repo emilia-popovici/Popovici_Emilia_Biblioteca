@@ -1,0 +1,42 @@
+{
+  "configuration": "C2-propozitii",
+  "timestampUtc": "2026-12-09T20:15:57.5932160Z",
+  "machine": "emilias-MacBook-Pro",
+  "commit": "9ead6c6",
+  "questions": 5,
+  "recallAt1": 0.2,
+  "recallAt3": 0.6,
+  "recallAt5": 0.6,
+  "rows": [
+    {
+      "Question": "C\u00E2t pl\u0103tesc dac\u0103 aduc cartea cu o s\u0103pt\u0103m\u00E2n\u0103 mai t\u00E2rziu?",
+      "Expected": "6. \u00CEnt\u00E2rzieri \u0219i penalit\u0103\u021Bi",
+      "Place": 3,
+      "FirstScore": 0.764
+    },
+    {
+      "Question": "Cine poate \u00EEmprumuta c\u0103r\u021Bi?",
+      "Expected": "1. Cine poate \u00EEmprumuta",
+      "Place": 1,
+      "FirstScore": 0.787
+    },
+    {
+      "Question": "Pot cere o carte care e \u00EEmprumutat\u0103 de altcineva?",
+      "Expected": "5. Rezerv\u0103ri",
+      "Place": 0,
+      "FirstScore": 0.738
+    },
+    {
+      "Question": "Cum propun bibliotecii s\u0103 cumpere o carte?",
+      "Expected": "12. Sugestii de achizi\u021Bie",
+      "Place": 0,
+      "FirstScore": 0.751
+    },
+    {
+      "Question": "P\u00E2n\u0103 la ce or\u0103 e deschis \u00EEn sesiune?",
+      "Expected": "9. Programul bibliotecii",
+      "Place": 3,
+      "FirstScore": 0.665
+    }
+  ]
+}

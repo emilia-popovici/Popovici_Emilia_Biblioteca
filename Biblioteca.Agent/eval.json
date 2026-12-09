@@ -1,0 +1,7 @@
+[
+  { "question": "Cât plătesc dacă aduc cartea cu o săptămână mai târziu?", "source": "regulament", "expected": "6. Întârzieri și penalități" },
+  { "question": "Cine poate împrumuta cărți?", "source": "regulament", "expected": "1. Cine poate împrumuta" },
+  { "question": "Pot cere o carte care e împrumutată de altcineva?", "source": "regulament", "expected": "5. Rezervări" },
+  { "question": "Cum propun bibliotecii să cumpere o carte?", "source": "regulament", "expected": "12. Sugestii de achiziție" },
+  { "question": "Până la ce oră e deschis în sesiune?", "source": "regulament", "expected": "9. Programul bibliotecii" }
+]

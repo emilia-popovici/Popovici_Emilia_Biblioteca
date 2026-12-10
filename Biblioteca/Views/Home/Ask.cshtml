@@ -1,0 +1,242 @@
+@{
+    ViewData["Title"] = "Asistent Regulament (RAG)";
+}
+
+<style>
+    :root {
+        --color-bg: #FFFDF9;
+        --color-pink: #F9D1D9;
+        --color-pink-soft: #FCE4EA;
+        --color-burgundy: #933B5B;
+        --color-sage: #AABAAE;
+        --color-sage-soft: #eef3ef;
+        --color-sage-dark: #495d4e;
+    }
+
+    .ask-container {
+        max-width: 760px;
+        margin: 2rem auto;
+        background: var(--color-bg);
+        border: 2px solid var(--color-burgundy);
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 5px 5px 0 var(--color-burgundy);
+    }
+
+    .ask-header h2 {
+        font-weight: 800;
+        color: var(--color-burgundy);
+        margin-bottom: 0.35rem;
+    }
+
+    .ask-header p {
+        color: #555;
+        font-size: 0.95rem;
+    }
+
+    .ask-header code {
+        background: var(--color-pink-soft);
+        color: var(--color-burgundy);
+        padding: 0.15rem 0.45rem;
+        border-radius: 6px;
+        border: 1px solid var(--color-burgundy);
+        font-weight: 700;
+    }
+
+    .ask-input {
+        background: #fff;
+        border: 2px solid var(--color-burgundy) !important;
+        border-radius: 12px 0 0 12px !important;
+        color: #222;
+    }
+
+    .ask-input:focus {
+        box-shadow: none;
+        background: var(--color-bg);
+    }
+
+    .btn-ask {
+        background-color: var(--color-pink);
+        border: 2px solid var(--color-burgundy);
+        border-left: none;
+        color: var(--color-burgundy);
+        border-radius: 0 12px 12px 0;
+        padding: 0.6rem 1.4rem;
+        font-weight: 700;
+        transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-ask:hover {
+        background-color: var(--color-burgundy);
+        color: #fff;
+    }
+
+    .chip-btn {
+        background: #fff;
+        border: 1.5px solid var(--color-burgundy);
+        border-radius: 999px;
+        padding: 0.3rem 0.85rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--color-burgundy);
+        cursor: pointer;
+        box-shadow: 2px 2px 0 var(--color-burgundy);
+        transition: all 0.12s ease;
+    }
+
+    .chip-btn:hover {
+        background: var(--color-pink);
+        transform: translate(-1px, -1px);
+        box-shadow: 3px 3px 0 var(--color-burgundy);
+    }
+
+    .result-card {
+        margin-top: 1.75rem;
+        border-radius: 14px;
+        padding: 1.4rem;
+        border: 2px solid var(--color-burgundy);
+        box-shadow: 4px 4px 0 var(--color-burgundy);
+        display: none;
+    }
+
+    .result-card.is-valid {
+        background: var(--color-sage-soft);
+    }
+
+    .result-card.is-refusal {
+        background: var(--color-pink-soft);
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 0.3rem 0.85rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        border: 1.5px solid var(--color-burgundy);
+    }
+
+    .is-valid .status-badge {
+        background: var(--color-sage);
+        color: #1f2b22;
+    }
+
+    .is-refusal .status-badge {
+        background: var(--color-burgundy);
+        color: #ffffff;
+    }
+
+    .score-bar-wrap {
+        background: #fff;
+        border: 1.5px solid var(--color-burgundy);
+        border-radius: 999px;
+        height: 12px;
+        overflow: hidden;
+        margin: 0.85rem 0 0.45rem 0;
+    }
+
+    .score-bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 0.35s ease;
+    }
+
+    .is-valid .score-bar-fill {
+        background: var(--color-sage-dark);
+    }
+
+    .is-refusal .score-bar-fill {
+        background: var(--color-burgundy);
+    }
+
+    .section-tag {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--color-burgundy);
+        margin-top: 0.9rem;
+    }
+
+    .answer-text {
+        margin-top: 0.5rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #222;
+    }
+</style>
+
+<div class="ask-container">
+    <div class="ask-header">
+        <h2>Întreabă Regulamentul Bibliotecii</h2>
+        <p>Căutare semantică (RAG) cu filtrare pe prag de similaritate (<code>0.70</code>).</p>
+    </div>
+
+    <form id="askForm" class="mt-3">
+        <div class="mb-3">
+            <label for="questionInput" class="form-label fw-bold" style="color: #933B5B;">Întrebarea ta</label>
+            <div class="input-group">
+                <input type="text" id="questionInput" class="form-control form-control-lg ask-input"
+                       placeholder="Ex: Pentru câte zile pot împrumuta o carte?" required />
+                <button type="submit" class="btn btn-ask">Caută răspuns</button>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="text-muted small align-self-center fw-semibold">Teste rapide:</span>
+            <button type="button" class="chip-btn" onclick="setQuestion('Pentru câte zile împrumut o carte?')">Durată împrumut</button>
+            <button type="button" class="chip-btn" onclick="setQuestion('Câte cărți pot lua acasă ca student la master?')">Limită cărți master</button>
+            <button type="button" class="chip-btn" onclick="setQuestion('Se pot face fotocopii în bibliotecă?')">Fotocopii (refuz corect)</button>
+            <button type="button" class="chip-btn" onclick="setQuestion('Există parcare pentru biciclete lângă bibliotecă?')">Parcare biciclete (False Positive)</button>
+        </div>
+    </form>
+
+    <div id="resultCard" class="result-card">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span id="statusBadge" class="status-badge"></span>
+            <span id="scoreLabel" class="small fw-bold" style="color: #933B5B;"></span>
+        </div>
+
+        <div class="score-bar-wrap">
+            <div id="scoreBarFill" class="score-bar-fill" style="width: 0%;"></div>
+        </div>
+
+        <div id="sectionTag" class="section-tag"></div>
+        <div id="answerText" class="answer-text"></div>
+    </div>
+</div>
+
+<script>
+    function setQuestion(q) {
+        document.getElementById('questionInput').value = q;
+        document.getElementById('askForm').dispatchEvent(new Event('submit'));
+    }
+
+    document.getElementById('askForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const q = document.getElementById('questionInput').value.trim();
+        if (!q) return;
+
+        const res = await fetch(`/api/ask?q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+
+        const card = document.getElementById('resultCard');
+        const badge = document.getElementById('statusBadge');
+        const scoreLabel = document.getElementById('scoreLabel');
+        const barFill = document.getElementById('scoreBarFill');
+        const sectionTag = document.getElementById('sectionTag');
+        const answerText = document.getElementById('answerText');
+
+        card.classList.remove('is-valid', 'is-refusal');
+        card.classList.add(data.answered ? 'is-valid' : 'is-refusal');
+        card.style.display = 'block';
+
+        badge.textContent = data.answered ? 'Răspuns găsit în regulament' : 'Fără răspuns în regulament (Refuz)';
+        scoreLabel.textContent = `Scor: ${data.score.toFixed(3)} · Prag: ${data.threshold.toFixed(2)}`;
+        barFill.style.width = `${Math.min(Math.round(data.score * 100), 100)}%`;
+
+        sectionTag.textContent = data.section
+            ? (data.answered ? `Secțiune potrivită: ${data.section}` : `Cel mai apropiat fragment (sub prag): ${data.section}`)
+            : '';
+        answerText.textContent = data.answer;
+    });
+</script>

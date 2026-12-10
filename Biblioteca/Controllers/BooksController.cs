@@ -15,11 +15,13 @@ namespace Biblioteca.Controllers
     public class BooksController : Controller
     {
         private readonly LibraryContext _context;
+        private readonly DocumentIndex _index;
         private readonly ILogger<BooksController> _logger;
 
-        public BooksController(LibraryContext context, ILogger<BooksController> logger)
+        public BooksController(LibraryContext context, DocumentIndex index, ILogger<BooksController> logger)
         {
             _context = context;
+            _index = index;
             _logger = logger;
         }
         
@@ -135,8 +137,6 @@ namespace Biblioteca.Controllers
         }
 
         // POST: Books/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("ID,Title,Year,Price,Description,AuthorID,GenreID")] Book book)
@@ -145,6 +145,7 @@ namespace Biblioteca.Controllers
             {
                 _context.Add(book);
                 await _context.SaveChangesAsync();
+                await _index.IndexBookAsync(_context, book.ID);
                 return RedirectToAction(nameof(Index));
             }
             ViewData["AuthorID"] = new SelectList(_context.Author.OrderBy(a => a.LastName), "ID", "FullName", book.AuthorID);
@@ -165,13 +166,14 @@ namespace Biblioteca.Controllers
 
         // POST: Books/Edit/5
         [HttpPost, ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,Title,Price,AuthorID,GenreID")] Book book)
+        public async Task<IActionResult> Edit(int id, [Bind("ID,Title,Year,Price,Description,AuthorID,GenreID")] Book book)
         {
             if (id != book.ID) return NotFound();
             if (ModelState.IsValid)
             {
                 _context.Update(book);
                 await _context.SaveChangesAsync();
+                await _index.IndexBookAsync(_context, book.ID);
                 return RedirectToAction(nameof(Index));
             }
             ViewData["AuthorID"] = new SelectList(_context.Author.OrderBy(a => a.LastName), "ID", "FullName", book.AuthorID);
@@ -211,6 +213,7 @@ namespace Biblioteca.Controllers
             }
 
             await _context.SaveChangesAsync();
+            await _index.RemoveBookAsync(id);
             return RedirectToAction(nameof(Index));
         }
 

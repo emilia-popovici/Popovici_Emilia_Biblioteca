@@ -1,0 +1,103 @@
+@model Biblioteca.Models.AskViewModel
+@{
+    ViewData["Title"] = "Întreabă regulamentul";
+}
+
+<style>
+    .chip-btn {
+        background: #FFFDF9;
+        color: #933B5B;
+        border: 1.5px solid #933B5B;
+        border-radius: 999px;
+        padding: 0.28rem 0.85rem;
+        font-size: 0.84rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+        background: #F9D1D9;
+        box-shadow: 2px 2px 0 #933B5B;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="p-4 mb-4" style="background:#FFFDF9; border:2px solid #933B5B; box-shadow:5px 5px 0 #933B5B; border-radius:12px;">
+        <h1 class="mb-2" style="color:#933B5B;">Întreabă regulamentul</h1>
+        <p class="text-muted mb-3">RAG clasic pe regulamentul Bibliotecii FSEGA, cu citarea surselor utilizate.</p>
+
+        <form id="askForm" asp-action="Index" method="post">
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label asp-for="Question" class="form-label fw-semibold" style="color:#933B5B;">Întrebarea ta</label>
+                <div class="input-group">
+                    <input asp-for="Question" id="questionInput" class="form-control form-control-lg"
+                           style="border:2px solid #933B5B; border-radius: 10px 0 0 10px;"
+                           placeholder="Ex: Pentru câte zile pot împrumuta o carte?" required />
+                    <button type="submit" class="btn fw-semibold px-4"
+                            style="background:#F9D1D9; color:#933B5B; border:2px solid #933B5B; border-left:0; border-radius: 0 10px 10px 0;">
+                        Întreabă
+                    </button>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-2">
+                <span class="text-muted small align-self-center">Teste rapide:</span>
+                <button type="button" class="chip-btn" onclick="setQuestion('Pentru câte zile împrumut o carte?')">Durată împrumut</button>
+                <button type="button" class="chip-btn" onclick="setQuestion('Câte cărți pot lua acasă ca student la master?')">Limită cărți master</button>
+                <button type="button" class="chip-btn" onclick="setQuestion('Se pot face fotocopii în bibliotecă?')">Fotocopii (refuz corect)</button>
+                <button type="button" class="chip-btn" onclick="setQuestion('Există parcare pentru biciclete lângă bibliotecă?')">Parcare biciclete (False Positive)</button>
+            </div>
+        </form>
+    </div>
+
+    @if (Model.Answer is not null)
+    {
+        <div class="p-4 mb-4" style="background:#FCE4EA; border:2px solid #933B5B; box-shadow:5px 5px 0 #933B5B; border-radius:12px;">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h4 class="mb-0" style="color:#933B5B;">Răspuns</h4>
+                <span class="badge" style="background:#933B5B; color:#FFFDF9;">@Model.Milliseconds ms</span>
+            </div>
+            <p class="mb-0" style="white-space:pre-line;">@Model.Answer</p>
+        </div>
+    }
+
+    @if (Model.Sources.Any())
+    {
+        <div class="p-4" style="background:#FFFDF9; border:2px solid #933B5B; box-shadow:5px 5px 0 #933B5B; border-radius:12px;">
+            <h5 class="mb-3" style="color:#933B5B;">Surse din regulament (Top @Model.Sources.Count)</h5>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr style="border-bottom:2px solid #933B5B; color:#933B5B;">
+                            <th style="width:60px;">#</th>
+                            <th>Secțiunea</th>
+                            <th style="width:90px;">Scor</th>
+                            <th>Fragment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Sources.Count; i++)
+                        {
+                            var s = Model.Sources[i];
+                            <tr>
+                                <td class="fw-bold" style="color:#933B5B;">[@(i + 1)]</td>
+                                <td class="fw-semibold">@s.Title</td>
+                                <td><code>@s.Score.ToString("F3")</code></td>
+                                <td class="small">@s.Text</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    function setQuestion(q) {
+        document.getElementById('questionInput').value = q;
+        document.getElementById('askForm').submit();
+    }
+</script>
